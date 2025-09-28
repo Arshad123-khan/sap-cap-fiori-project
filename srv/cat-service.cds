@@ -1,18 +1,14 @@
-using {sap.capire.bookshop as my} from '../db/schema';
+using { sap.capire.bookshop as my } from '../db/schema';
 
 service CatalogService {
-
-  /** For displaying lists of Books */
   @readonly
   entity ListOfBooks as
     projection on Books
     excluding {
       descr
     };
-
-  /** For display in details pages */
   @readonly
-  entity Books       as
+  entity Books as
     projection on my.Books {
       *,
       author.name as author
@@ -20,18 +16,26 @@ service CatalogService {
     excluding {
       createdBy,
       modifiedBy
+    } actions{
+      action submitOrder (
+        quantity : Integer @mandatory
+      ) returns {
+        stock : Integer;
+      };
     };
 
-  @requires: 'authenticated-user'
-  action submitOrder(book : Books : ID  @mandatory,
-                     quantity : Integer @mandatory
-  ) returns {
-    stock                         : Integer
-  };
+  // --- bound actions block (placed after the Books entity) ---
+
+    /**
+     * Bound action submitOrder
+     * - Because this actions{} block sits here, submitOrder is bound to Books
+     * - The UI will invoke it for a selected Book instance
+     */
+  
 
   event OrderedBook : {
-    book     : Books : ID;
+    book     : UUID;
     quantity : Integer;
-    buyer    : String
+    buyer    : String;
   };
 }

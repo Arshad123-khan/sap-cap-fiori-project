@@ -16,11 +16,11 @@ annotate CatalogService.Books with @(UI: {
     Label : '{i18n>Description}',
     Target: '@UI.FieldGroup#Descr'
   }, ],
-  Facets           : [{
+  /*Facets           : [{
     $Type : 'UI.ReferenceFacet',
     Label : '{i18n>Details}',
     Target: '@UI.FieldGroup#Price'
-  }, ],
+  }, ],*/
   FieldGroup #Descr: {Data: [{Value: descr}, ]},
   FieldGroup #Price: {Data: [
     {Value: price},
@@ -40,8 +40,8 @@ annotate CatalogService.Books with @(UI: {
     ID,
     price,
     currency_code
-  ],
-  LineItem       : [
+  ]
+  /*LineItem       : [
     {
       Value: ID,
       Label: '{i18n>Title}'
@@ -53,5 +53,5 @@ annotate CatalogService.Books with @(UI: {
     {Value: genre.name},
     {Value: price},
     {Value: currency.symbol},
-  ]
+  ]*/
 });

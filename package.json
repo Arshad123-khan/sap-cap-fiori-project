@@ -7,10 +7,39 @@
     "express": "^4"
   },
   "devDependencies": {
-    "@cap-js/sqlite": "^2"
+    "@cap-js/sqlite": "^2",
+    "cds-plugin-ui5": "^0.13.0"
+  },
+  "cds": {
+    "requires": {
+      "auth": {
+        "kind": "mocked",
+        "users": {
+          "admin": {
+            "password": "admin",
+            "roles": [
+              "admin"
+            ]
+          },
+          "user": {
+            "password": "user",
+            "roles": [
+              "authenticated-user"
+            ]
+          }
+        }
+      }
+    }
   },
   "scripts": {
-    "start": "cds-serve"
+    "start": "cds-serve",
+    "watch-fiori-books": "cds watch --open sap.capire.bookshop.fioribooks/index.html?sap-ui-xx-viewCache=false --livereload false"
   },
-  "private": true
+  "private": true,
+  "workspaces": [
+    "app/*"
+  ],
+  "sapux": [
+    "app/fiori-books"
+  ]
 }
